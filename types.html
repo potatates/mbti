@@ -56,6 +56,7 @@
 </main>
 
 <div id="site-footer"></div>
+<script src="assets/types-data.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -75,7 +76,7 @@ T.forEach(t => {
   g += `<div class="gr"><b>${t.code}</b>${t.name}</div>`;
   M.forEach(m => {
     const code = t.code + m.code;
-    g += `<button type="button" class="tcell fam-${t.fam}" data-code="${code}" data-t="${t.code}" data-m="${m.code}" aria-pressed="false"><span class="c">${code}</span><span class="n">${JUNGUS.typeName(code)}</span></button>`;
+    g += `<button type="button" class="tcell fam-${t.fam}" data-code="${code}" data-t="${t.code}" data-m="${m.code}" aria-pressed="false" aria-label="${code} ${JUNGUS.title(code)}" title="${JUNGUS.title(code)}"><span class="c">${code}</span></button>`;
   });
 });
 grid.innerHTML = g;
@@ -90,14 +91,14 @@ function render() {
     b.setAttribute("aria-pressed", String((v || "") === b.dataset.code));
   });
   const t = T.find(x => x.code === selected.slice(0, 3)), m = M.find(x => x.code === selected.slice(3));
-  const nick = JUNGUS.nicknames[selected], person = JUNGUS.person(selected);
+  const d = JUNGUS.type(selected);
   document.getElementById("detail").className = `detail fam-${t.fam}`;
   document.getElementById("detail").innerHTML = `
     <div><div class="code">${selected}</div></div>
-    <h3>${JUNGUS.typeName(selected)}${nick ? `<span style="color:var(--ink-2);font-weight:500"> · ${nick}</span>` : ""}</h3>
-    <div class="row"><span class="k">外显气质 · ${t.code} ${t.name}</span><p>${t.short}</p></div>
-    <div class="row"><span class="k">互动模式 · ${m.code} ${m.name}</span><p>${m.short}</p></div>
-    ${person ? `<div class="row"><span class="k">代表人物</span><p>${person}</p></div>` : ""}
+    <div><h3>${d.title}</h3><p style="color:var(--ink-2);font-size:14px;margin-top:4px">${d.subtitle}</p></div>
+    <div class="tags">${d.tags.map(x => `<span class="tag">${x}</span>`).join("")}</div>
+    <div class="row"><span class="k">组成</span><p>${t.code} ${t.name} × ${m.code} ${m.name}</p></div>
+    <div class="row"><span class="k">代表人物</span><p>${d.people}</p></div>
     <div class="actions">
       <a class="btn btn-primary" href="type.html#${selected}">查看完整类型页</a>
       <a class="text-link only-new" href="tests.html">还不知道自己的类型？开始测试 →</a>

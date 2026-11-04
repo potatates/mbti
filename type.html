@@ -15,24 +15,23 @@
 <main id="type-main"></main>
 
 <div id="site-footer"></div>
+<script src="assets/types-data.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
 <script>
 const { temperaments: T, modes: M, letters: L } = JUNGUS;
 const all = T.flatMap(t => M.map(m => t.code + m.code));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function draw() {
   let code = (location.hash.slice(1) || "INTPOA").toUpperCase();
   if (!all.includes(code)) code = "INTPOA";
   const t = T.find(x => x.code === code.slice(0, 3)), m = M.find(x => x.code === code.slice(3));
-  const name = JUNGUS.typeName(code), nick = JUNGUS.nicknames[code], person = JUNGUS.person(code);
+  const d = JUNGUS.type(code);
   const idx = all.indexOf(code), prev = all[(idx + 63) % 64], next = all[(idx + 1) % 64];
-  document.title = `${code} ${name} · 荣格斯 JUNGUS（概念稿）`;
+  document.title = `${code} ${d.title} · 荣格斯 JUNGUS（概念稿）`;
   const isMine = code === "INTPOA";
-
-  const sameT = M.filter(x => x.code !== m.code).map(x => t.code + x.code);
-  const sameM = T.filter(x => x.code !== t.code).map(x => x.code + m.code);
-  const link = c => `<a href="type.html#${c}"><b>${c}</b>${JUNGUS.typeName(c)}</a>`;
+  const roles = ["主导", "辅助"];
 
   document.getElementById("type-main").innerHTML = `
   <div class="type-hero fam-${t.fam}">
@@ -40,46 +39,64 @@ function draw() {
       <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><a href="types.html">64型图鉴</a><span aria-hidden="true">/</span><a href="types.html#${code}">${t.code} ${t.name}</a><span aria-hidden="true">/</span><span>${code}</span></nav>
       ${isMine ? `<div class="only-ret"><span class="badge-type">这是你最近一次的专业版结果</span></div>` : ""}
       <div class="bigcode">${code}</div>
-      <h1>${name}${nick ? `<span style="color:var(--ink-2);font-weight:700"> · ${nick}</span>` : ""}</h1>
-      <div class="letters" aria-label="类型代码拆解">
-        ${code.split("").map((ch, i) => `<div class="${i === 3 ? "split" : ""}"><b>${ch}</b><span>${L[ch]}</span></div>`).join("")}
-      </div>
-      <p style="color:var(--ink-2)">${t.code} ${t.name}（外显气质） × ${m.code} ${m.name}（互动模式）</p>
+      <h1>${esc(d.title)}<span class="type-en">${esc(d.english)}</span></h1>
+      <p class="type-sub">${esc(d.subtitle)}</p>
+      <div class="tags">${d.tags.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div>
+      <p class="type-formula">${JUNGUS.typeName(code)} · ${t.code} ${t.name} × ${m.code} ${m.name}</p>
     </div>
   </div>
 
   <div class="container page-body">
-    <div class="two-col">
-      <article class="prose-card">
-        <span class="k">外显气质 · ${t.en}</span>
-        <h3>${t.code} ${t.name}</h3>
-        <p>${t.long}</p>
-        <a class="text-link" href="types.html#temperaments">了解 8 种外显气质 →</a>
+    <div class="type-layout">
+      <article class="type-read">
+        <div class="sub-head" style="margin-bottom:8px"><h2>类型解读</h2></div>
+        ${d.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}
       </article>
-      <article class="prose-card">
-        <span class="k">互动模式</span>
-        <h3>${m.code} ${m.name}</h3>
-        <span class="fn">${m.funcs}</span>
-        <p><b style="color:var(--ink)">${m.short}</b></p>
-        <p>${m.long}</p>
-        <a class="text-link" href="types.html#modes">了解 8 种互动模式 →</a>
-      </article>
+      <aside class="type-side">
+        <div class="side-card">
+          <span class="k">代表人物</span>
+          <p>${esc(d.people)}</p>
+        </div>
+        <div class="side-card">
+          <span class="k">核心功能</span>
+          <ul class="func-list">
+            ${d.funcs.map((f, i) => `<li><b>${esc(f.letter)}</b><div><strong>${esc(f.label)}</strong>${i > 0 ? `<em>${roles[i - 1]}</em>` : ""}<span>${esc(f.summary)}</span></div></li>`).join("")}
+          </ul>
+        </div>
+        <div class="side-card">
+          <span class="k">代码拆解</span>
+          <div class="letters">${code.split("").map(ch => `<div><b>${ch}</b><span>${L[ch]}</span></div>`).join("")}</div>
+        </div>
+      </aside>
     </div>
 
-    ${person ? `
     <section>
-      <div class="sub-head"><h2>代表人物</h2><p>荣格斯理论文章中列举的 ${code} 代表人物。</p></div>
-      <div class="neighbors"><span class="tag" style="font-size:16px;padding:10px 16px">${person}</span></div>
-    </section>` : ""}
-
-    <section>
-      <div class="sub-head"><h2>同一外显气质的其他类型</h2><p>都是 ${t.code} ${t.name}，互动模式不同。</p></div>
-      <div class="neighbors">${sameT.map(link).join("")}</div>
+      <div class="sub-head"><h2>容易混淆的相近类型</h2><p>只差一个字母，或者功能组合相同但顺序不同。看看 ${code} 和它们的区别。</p></div>
+      <div class="neighbor-grid">
+        ${d.neighbors.map(n => `
+        <a class="neighbor-card" href="type.html#${n.code}">
+          <div class="nh"><b>${n.code}</b><span>${esc(JUNGUS.title(n.code))}</span><em>${esc(n.relation)}</em></div>
+          <p>${esc(n.summary)}</p>
+        </a>`).join("")}
+      </div>
     </section>
 
     <section>
-      <div class="sub-head"><h2>同一互动模式的其他类型</h2><p>都是 ${m.code} ${m.name}，外显气质不同。</p></div>
-      <div class="neighbors">${sameM.map(link).join("")}</div>
+      <div class="sub-head"><h2>${code} 由什么组成</h2><p>前三个字母是外显气质，后三个字母是互动模式。</p></div>
+      <div class="two-col">
+        <article class="prose-card fam-${t.fam}">
+          <span class="k">外显气质 · ${t.en}</span>
+          <h3>${t.code} ${t.name}</h3>
+          <p>${t.short}</p>
+          <a class="text-link" href="types.html#temperaments">了解 8 种外显气质 →</a>
+        </article>
+        <article class="prose-card">
+          <span class="k">互动模式 · ${JUNGUS.modeEnglish(m.code)}</span>
+          <h3>${m.code} ${m.name}</h3>
+          <p>${m.short}</p>
+          <a class="text-link" href="types.html#modes">了解 8 种互动模式 →</a>
+        </article>
+      </div>
     </section>
 
     <section class="only-new">
@@ -90,8 +107,8 @@ function draw() {
     </section>
 
     <nav class="pager" aria-label="翻页">
-      <a class="btn btn-ghost" href="type.html#${prev}">← ${prev} ${JUNGUS.typeName(prev)}</a>
-      <a class="btn btn-ghost" href="type.html#${next}">${next} ${JUNGUS.typeName(next)} →</a>
+      <a class="btn btn-ghost" href="type.html#${prev}">← ${prev} ${esc(JUNGUS.title(prev))}</a>
+      <a class="btn btn-ghost" href="type.html#${next}">${next} ${esc(JUNGUS.title(next))} →</a>
     </nav>
   </div>`;
   window.scrollTo(0, 0);

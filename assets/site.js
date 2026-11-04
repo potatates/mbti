@@ -37,13 +37,13 @@
           <a class="logo" href="index.html">${logo}</a>
           <p style="margin-top:14px;max-width:22em">心理测评个体化时代。让人格理解成为更稳定、可复查、可持续迭代的测量过程。</p>
         </div>
-        <div><h4>测试</h4><ul><li><a href="tests.html#standard">标准版</a></li><li><a href="tests.html#pro">专业版</a></li><li><a href="tests.html#more">文化思维测试</a></li><li><a href="tests.html#more">辩证思维测试</a></li></ul></div>
+        <div><h4>测试</h4><ul><li><a href="tests.html#standard">标准版</a></li><li><a href="tests.html#pro">专业版</a></li><li><a href="tests.html#more">更多测试</a></li></ul></div>
         <div><h4>探索</h4><ul><li><a href="types.html">64型图鉴</a></li><li><a href="theory.html#function">功能模型</a></li><li><a href="theory.html#type">类型模型</a></li></ul></div>
         <div><h4>我的结果</h4><ul><li><a href="results.html">查看我的结果</a></li><li><a href="results.html#faq">结果保存说明</a></li></ul></div>
-        <div><h4>联系我们</h4><ul><li>QQ群 <span class="mono">852633727</span></li><li>微信公众号 Jungus荣格斯</li><li><a href="https://www.zhihu.com/people/jungusrong-ge-si">知乎</a></li><li><a href="#">留言板</a></li></ul></div>
+        <div><h4><a href="about.html#contact">联系我们</a></h4><ul><li>QQ群 <span class="mono">852633727</span></li><li>微信公众号 Jungus荣格斯</li><li><a href="https://www.zhihu.com/people/jungusrong-ge-si">知乎</a></li><li><a href="https://www.jungus.cn/messageboard">留言板</a></li></ul></div>
       </div>
       <div class="foot-bottom">
-        <span><a href="#">关于荣格斯</a> · <a href="#">版权与品牌声明</a> · 辽ICP备2026012405号-1</span>
+        <span><a href="about.html">关于荣格斯</a> · <a href="https://www.jungus.cn/legal.html">版权与品牌声明</a> · 辽ICP备2026012405号-1</span>
         <span class="theme-switch" aria-label="显示模式"><span class="on">自动</span><span>日间</span><span>夜间</span></span>
       </div>
     </div>
