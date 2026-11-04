@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>类型页 · 荣格斯 JUNGUS（概念稿）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="type">
+<div id="site-header"></div>
+
+<main id="type-main"></main>
+
+<div id="site-footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+const { temperaments: T, modes: M, letters: L } = JUNGUS;
+const all = T.flatMap(t => M.map(m => t.code + m.code));
+
+function draw() {
+  let code = (location.hash.slice(1) || "INTPOA").toUpperCase();
+  if (!all.includes(code)) code = "INTPOA";
+  const t = T.find(x => x.code === code.slice(0, 3)), m = M.find(x => x.code === code.slice(3));
+  const name = JUNGUS.typeName(code), nick = JUNGUS.nicknames[code], person = JUNGUS.person(code);
+  const idx = all.indexOf(code), prev = all[(idx + 63) % 64], next = all[(idx + 1) % 64];
+  document.title = `${code} ${name} · 荣格斯 JUNGUS（概念稿）`;
+  const isMine = code === "INTPOA";
+
+  const sameT = M.filter(x => x.code !== m.code).map(x => t.code + x.code);
+  const sameM = T.filter(x => x.code !== t.code).map(x => x.code + m.code);
+  const link = c => `<a href="type.html#${c}"><b>${c}</b>${JUNGUS.typeName(c)}</a>`;
+
+  document.getElementById("type-main").innerHTML = `
+  <div class="type-hero fam-${t.fam}">
+    <div class="container">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><a href="types.html">64型图鉴</a><span aria-hidden="true">/</span><a href="types.html#${code}">${t.code} ${t.name}</a><span aria-hidden="true">/</span><span>${code}</span></nav>
+      ${isMine ? `<div class="only-ret"><span class="badge-type">这是你最近一次的专业版结果</span></div>` : ""}
+      <div class="bigcode">${code}</div>
+      <h1>${name}${nick ? `<span style="color:var(--ink-2);font-weight:700"> · ${nick}</span>` : ""}</h1>
+      <div class="letters" aria-label="类型代码拆解">
+        ${code.split("").map((ch, i) => `<div class="${i === 3 ? "split" : ""}"><b>${ch}</b><span>${L[ch]}</span></div>`).join("")}
+      </div>
+      <p style="color:var(--ink-2)">${t.code} ${t.name}（外显气质） × ${m.code} ${m.name}（互动模式）</p>
+    </div>
+  </div>
+
+  <div class="container page-body">
+    <div class="two-col">
+      <article class="prose-card">
+        <span class="k">外显气质 · ${t.en}</span>
+        <h3>${t.code} ${t.name}</h3>
+        <p>${t.long}</p>
+        <a class="text-link" href="types.html#temperaments">了解 8 种外显气质 →</a>
+      </article>
+      <article class="prose-card">
+        <span class="k">互动模式</span>
+        <h3>${m.code} ${m.name}</h3>
+        <span class="fn">${m.funcs}</span>
+        <p><b style="color:var(--ink)">${m.short}</b></p>
+        <p>${m.long}</p>
+        <a class="text-link" href="types.html#modes">了解 8 种互动模式 →</a>
+      </article>
+    </div>
+
+    ${person ? `
+    <section>
+      <div class="sub-head"><h2>代表人物</h2><p>荣格斯理论文章中列举的 ${code} 代表人物。</p></div>
+      <div class="neighbors"><span class="tag" style="font-size:16px;padding:10px 16px">${person}</span></div>
+    </section>` : ""}
+
+    <section>
+      <div class="sub-head"><h2>同一外显气质的其他类型</h2><p>都是 ${t.code} ${t.name}，互动模式不同。</p></div>
+      <div class="neighbors">${sameT.map(link).join("")}</div>
+    </section>
+
+    <section>
+      <div class="sub-head"><h2>同一互动模式的其他类型</h2><p>都是 ${m.code} ${m.name}，外显气质不同。</p></div>
+      <div class="neighbors">${sameM.map(link).join("")}</div>
+    </section>
+
+    <section class="only-new">
+      <div class="final" style="padding:0"><div class="inner">
+        <div><h2>你是 ${code} 吗？</h2><p>做一次专业版测试，看看你的 64 型结果。</p></div>
+        <a class="btn btn-lg" href="tests.html#pro">开始专业版</a>
+      </div></div>
+    </section>
+
+    <nav class="pager" aria-label="翻页">
+      <a class="btn btn-ghost" href="type.html#${prev}">← ${prev} ${JUNGUS.typeName(prev)}</a>
+      <a class="btn btn-ghost" href="type.html#${next}">${next} ${JUNGUS.typeName(next)} →</a>
+    </nav>
+  </div>`;
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", draw);
+draw();
+</script>
+</body>
+</html>

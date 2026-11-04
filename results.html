@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的结果 · 荣格斯 JUNGUS（概念稿）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="results">
+<div id="site-header"></div>
+
+<main>
+  <div class="page-head">
+    <div class="container">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>我的结果</span></nav>
+      <h1>我的结果</h1>
+      <p class="sub">在这台设备上完成的标准版和专业版测试，都会自动出现在这里。不需要注册。</p>
+    </div>
+  </div>
+
+  <div class="container page-body">
+
+    <!-- NEW VISITOR: one designed empty state with one clear next step -->
+    <div class="only-new">
+      <div class="empty">
+        <div class="ill" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h2>这台设备还没有结果</h2>
+        <p>完成标准版或专业版测试并保存成功后，结果会自动出现在这里。打开别人分享的结果链接不会被算作你的结果。</p>
+        <div class="row">
+          <a class="btn btn-primary" href="tests.html">开始测试</a>
+          <a class="btn btn-ghost" href="#faq">结果是怎么保存的？</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RETURNING VISITOR (example data) -->
+    <div class="only-ret">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="stats">
+          <div class="stat"><span class="v">2</span><span class="l">全部结果</span></div>
+          <div class="stat"><span class="v">1</span><span class="l">标准版</span></div>
+          <div class="stat"><span class="v">1</span><span class="l">专业版</span></div>
+        </div>
+        <div class="device-note" role="note">
+          <span aria-hidden="true">ⓘ</span>
+          <div><b>结果只保存在这台设备的这个浏览器</b>换设备、使用无痕模式或清除浏览器数据后可能无法找回。重要结果请同时保留结果链接。</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="only-ret">
+      <div class="sub-head"><h2>结果记录</h2><p class="hint" style="margin:0">示例数据，用于展示回访用户状态。</p></div>
+      <div class="seg" role="group" aria-label="筛选">
+        <button type="button" data-f="all" aria-pressed="true">全部</button>
+        <button type="button" data-f="pro" aria-pressed="false">专业版</button>
+        <button type="button" data-f="std" aria-pressed="false">标准版</button>
+      </div>
+      <div class="result-list">
+        <div class="result-row" data-v="pro">
+          <span class="badge-type">INTPOA</span>
+          <div><b>专业版 · 自我风格型思想者</b><div class="meta">2026年11月2日 完成</div></div>
+          <div class="acts"><a class="text-link" href="#">完整结果</a><a class="text-link" href="type.html#INTPOA">类型页</a></div>
+        </div>
+        <div class="result-row" data-v="std">
+          <span class="badge-type">INTJ</span>
+          <div><b>标准版 · 八维功能倾向</b><div class="meta">2026年10月12日 完成</div></div>
+          <div class="acts"><a class="text-link" href="#">完整结果</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="only-ret">
+      <div class="sub-head"><h2>标准版与专业版比较</h2><p>专业版 64 型取前四个字母，与最近一次标准版比较。</p></div>
+      <div class="compare-box">
+        <div class="side"><span class="l">标准版 · 10月12日</span><span class="v">INT<mark>J</mark></span></div>
+        <div class="eq">3 / 4<br>字母相同</div>
+        <div class="side"><span class="l">专业版 · 11月2日</span><span class="v">INT<mark>P</mark><span style="color:var(--ink-2)">OA</span></span></div>
+      </div>
+      <p>两次结果不同，不等于某一次测错了，也不能直接证明人格发生了确定变化。</p>
+    </section>
+
+    <section class="only-ret">
+      <div class="sub-head"><h2>时间线</h2><p>按完成时间排列。</p></div>
+      <ol class="timeline">
+        <li><time>2026-11-02</time><div><b>专业版 · INTPOA</b></div></li>
+        <li><time>2026-10-12</time><div><b>标准版 · INTJ</b></div></li>
+      </ol>
+    </section>
+
+    <section class="only-ret" id="privacy">
+      <div class="sub-head"><h2>保存与隐私</h2><p>结果保存和匿名研究分析是两件分开的事。</p></div>
+      <div class="privacy">
+        <div class="setting"><div><b>匿名研究分析</b><span>用于总体信效度、test-retest 和版本比较。关闭不会影响“我的结果”。</span></div><button type="button" class="toggle" role="switch" aria-checked="true" aria-label="匿名研究分析" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') !== 'true')"></button></div>
+        <div class="setting"><div><b>导出留存摘要</b><span>不包含逐题答案、Cookie 或会话令牌。</span></div><button type="button" class="btn btn-ghost btn-sm">导出</button></div>
+        <div class="setting"><div><b>清除本设备结果列表</b><span>只解除本设备与结果的关联，不会删除原公开结果。清除后不能保证恢复。</span></div><button type="button" class="btn btn-ghost btn-sm">清除</button></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sub-head"><h2>常见问题</h2><p>一句话记住：不注册也能保存，但目前只认当前设备和当前浏览器。</p></div>
+      <div class="faq">
+        <details><summary>为什么“我的结果”是空的？</summary><p>请确认你使用的是完成测试时的同一台设备和同一个浏览器。旧结果链接不会自动加入，清除浏览器数据后也可能无法找回。</p></details>
+        <details><summary>手机和电脑能同步吗？</summary><p>目前不能。首期只支持本设备保存，跨设备功能以后开放。在此之前，重要结果建议同时保留公开结果 ID 或结果链接。</p></details>
+        <details><summary>可以不填写昵称吗？</summary><p>可以。昵称完全自愿，只用于页面称呼，不影响测试和保存。</p></details>
+        <details><summary>可以关闭研究分析吗？</summary><p>可以。匿名研究分析默认开启，但与结果保存分开控制，可以随时关闭。</p></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<script>
+document.querySelector(".seg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelectorAll(".result-row").forEach(r => { r.hidden = b.dataset.f !== "all" && r.dataset.v !== b.dataset.f; });
+});
+</script>
+</body>
+</html>

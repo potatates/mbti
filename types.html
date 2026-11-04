@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>64型图鉴 · 荣格斯 JUNGUS（概念稿）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="types">
+<div id="site-header"></div>
+
+<main>
+  <div class="page-head">
+    <div class="container">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>64型图鉴</span></nav>
+      <h1>64 型图鉴</h1>
+      <p class="sub">前三个字母是外显气质，后三个字母是互动模式。点选任意一格查看简介，或用上方筛选缩小范围。</p>
+    </div>
+  </div>
+
+  <div class="container page-body">
+    <section>
+      <div class="filters">
+        <div class="filter-row" id="f-temp"><span class="flabel">外显气质</span></div>
+        <div class="filter-row" id="f-mode"><span class="flabel">互动模式</span></div>
+      </div>
+
+      <div class="catalog">
+        <div>
+          <div class="grid-wrap"><div class="tgrid" id="tgrid" role="group" aria-label="64 型矩阵"></div></div>
+          <p class="hint">单击选择类型，右侧显示简介。手机上可左右滑动矩阵。</p>
+        </div>
+        <aside class="detail" id="detail" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section id="temperaments">
+      <div class="sub-head">
+        <h2>8 种外显气质</h2>
+        <p>前三字母描述一个人的外显气质和事业发展方向。</p>
+      </div>
+      <div class="card-grid" id="temp-cards"></div>
+    </section>
+
+    <section id="modes">
+      <div class="sub-head">
+        <h2>8 种互动模式</h2>
+        <p>后三字母描述一个人与外界互动的底层方式：J-P、O-B、H-A 三组偏好共同决定一个人如何收集信息、形成判断。</p>
+      </div>
+      <div class="card-grid" id="mode-cards"></div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+const { temperaments: T, modes: M } = JUNGUS;
+let selected = (location.hash.slice(1) || "INTPOA").toUpperCase();
+let fT = null, fM = null;
+
+function chip(code, name, kind) {
+  return `<button type="button" class="fchip" data-kind="${kind}" data-code="${code}" aria-pressed="false"><em>${code}</em>${name}</button>`;
+}
+document.getElementById("f-temp").insertAdjacentHTML("beforeend", `<button type="button" class="fchip" data-kind="t" data-code="" aria-pressed="true">全部</button>` + T.map(t => chip(t.code, t.name, "t")).join(""));
+document.getElementById("f-mode").insertAdjacentHTML("beforeend", `<button type="button" class="fchip" data-kind="m" data-code="" aria-pressed="true">全部</button>` + M.map(m => chip(m.code, m.name, "m")).join(""));
+
+const grid = document.getElementById("tgrid");
+let g = "<span></span>" + M.map(m => `<div class="gh"><b>${m.code}</b>${m.name}</div>`).join("");
+T.forEach(t => {
+  g += `<div class="gr"><b>${t.code}</b>${t.name}</div>`;
+  M.forEach(m => {
+    const code = t.code + m.code;
+    g += `<button type="button" class="tcell fam-${t.fam}" data-code="${code}" data-t="${t.code}" data-m="${m.code}" aria-pressed="false"><span class="c">${code}</span><span class="n">${JUNGUS.typeName(code)}</span></button>`;
+  });
+});
+grid.innerHTML = g;
+
+function render() {
+  grid.querySelectorAll(".tcell").forEach(c => {
+    c.setAttribute("aria-pressed", String(c.dataset.code === selected));
+    c.classList.toggle("dim", (fT && c.dataset.t !== fT) || (fM && c.dataset.m !== fM));
+  });
+  document.querySelectorAll(".fchip").forEach(b => {
+    const v = b.dataset.kind === "t" ? fT : fM;
+    b.setAttribute("aria-pressed", String((v || "") === b.dataset.code));
+  });
+  const t = T.find(x => x.code === selected.slice(0, 3)), m = M.find(x => x.code === selected.slice(3));
+  const nick = JUNGUS.nicknames[selected], person = JUNGUS.person(selected);
+  document.getElementById("detail").className = `detail fam-${t.fam}`;
+  document.getElementById("detail").innerHTML = `
+    <div><div class="code">${selected}</div></div>
+    <h3>${JUNGUS.typeName(selected)}${nick ? `<span style="color:var(--ink-2);font-weight:500"> · ${nick}</span>` : ""}</h3>
+    <div class="row"><span class="k">外显气质 · ${t.code} ${t.name}</span><p>${t.short}</p></div>
+    <div class="row"><span class="k">互动模式 · ${m.code} ${m.name}</span><p>${m.short}</p></div>
+    ${person ? `<div class="row"><span class="k">代表人物</span><p>${person}</p></div>` : ""}
+    <div class="actions">
+      <a class="btn btn-primary" href="type.html#${selected}">查看完整类型页</a>
+      <a class="text-link only-new" href="tests.html">还不知道自己的类型？开始测试 →</a>
+    </div>`;
+}
+grid.addEventListener("click", e => {
+  const c = e.target.closest(".tcell"); if (!c) return;
+  selected = c.dataset.code; history.replaceState(null, "", "#" + selected); render();
+});
+document.querySelector(".filters").addEventListener("click", e => {
+  const b = e.target.closest(".fchip"); if (!b) return;
+  if (b.dataset.kind === "t") fT = b.dataset.code || null; else fM = b.dataset.code || null;
+  const first = grid.querySelector(`.tcell${fT ? `[data-t="${fT}"]` : ""}${fM ? `[data-m="${fM}"]` : ""}`);
+  const matches = (!fT || selected.startsWith(fT)) && (!fM || selected.endsWith(fM));
+  if (first && !matches) selected = first.dataset.code;
+  render();
+});
+
+document.getElementById("temp-cards").innerHTML = T.map(t => `
+  <div class="info-card fam-${t.fam}"><span class="c">${t.code}</span><b>${t.name} <span style="color:var(--ink-2);font-weight:500;font-family:var(--f-latin)">${t.en}</span></b><p>${t.short}</p></div>`).join("");
+document.getElementById("mode-cards").innerHTML = M.map(m => `
+  <div class="info-card"><span class="c">${m.code}</span><b>${m.name}</b><span class="fn">${m.funcs}</span><p>${m.short}</p></div>`).join("");
+render();
+</script>
+</body>
+</html>
