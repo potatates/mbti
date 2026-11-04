@@ -1,0 +1,84 @@
+<!--{"title": "我的结果", "page": "results", "description": "查看在本设备完成的荣格斯测试结果，比较标准版与专业版，管理保存与隐私设置。", "scripts": ["data.js", "results.js"]}-->
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">我的结果</span></nav>
+      <h1>我的结果</h1>
+      <p class="sub">在这台设备上完成的标准版和专业版测试，都会自动出现在这里。不需要注册。</p>
+    </div>
+  </div>
+
+  <div class="container page-body">
+
+    <!-- Empty state: shown until this device has a saved result -->
+    <section class="empty" id="empty" aria-labelledby="h-empty">
+      <div class="ill" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h2 id="h-empty">这台设备还没有结果</h2>
+      <p>完成标准版或专业版测试并保存成功后，结果会自动出现在这里。打开别人分享的结果链接不会被算作你的结果。</p>
+      <div class="row">
+        <a class="btn btn-primary" href="tests.html">开始测试</a>
+        <a class="btn btn-ghost" href="results.html?demo">查看示例结果</a>
+      </div>
+    </section>
+
+    <!-- Filled state: rendered by results.js -->
+    <div id="filled" hidden>
+      <div class="stack-20">
+        <div class="stats" id="stats"></div>
+        <div class="device-note" role="note">
+          <span aria-hidden="true">ⓘ</span>
+          <p><b>结果只保存在这台设备的这个浏览器</b>换设备、使用无痕模式或清除浏览器数据后可能无法找回。重要结果请同时保留结果链接。</p>
+        </div>
+      </div>
+
+      <section aria-labelledby="h-list">
+        <div class="sub-head"><h2 id="h-list">结果记录</h2></div>
+        <div class="seg" role="group" aria-label="按版本筛选">
+          <button type="button" data-f="all" aria-pressed="true">全部</button>
+          <button type="button" data-f="pro" aria-pressed="false">专业版</button>
+          <button type="button" data-f="std" aria-pressed="false">标准版</button>
+        </div>
+        <ul class="result-list" id="list"></ul>
+      </section>
+
+      <section aria-labelledby="h-compare" id="compare-sec">
+        <div class="sub-head"><h2 id="h-compare">标准版与专业版比较</h2><p>专业版 64 型取前四个字母，与最近一次标准版比较。</p></div>
+        <div id="compare"></div>
+      </section>
+
+      <section aria-labelledby="h-time">
+        <div class="sub-head"><h2 id="h-time">时间线</h2><p>按完成时间排列。类型变化不代表人格发生了确定改变。</p></div>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+    </div>
+
+    <section id="privacy" aria-labelledby="h-privacy">
+      <div class="sub-head"><h2 id="h-privacy">保存与隐私</h2><p>结果保存和匿名研究分析是两件分开的事。</p></div>
+      <div class="privacy">
+        <div class="setting">
+          <div><b id="l-research">匿名研究分析</b><span>用于总体信效度、test-retest 和版本比较。关闭不会影响“我的结果”。</span></div>
+          <button type="button" class="toggle" id="research" role="switch" aria-checked="true" aria-labelledby="l-research"></button>
+        </div>
+        <div class="setting">
+          <div><b>导出留存摘要</b><span>下载一份 JSON 文件。不包含逐题答案、Cookie 或会话令牌。</span></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="export">导出</button>
+        </div>
+        <div class="setting" id="clear-box">
+          <div><b>清除本设备结果列表</b><span>只解除本设备与结果的关联，不会删除原公开结果。清除后不能保证恢复。</span></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="clear">清除</button>
+        </div>
+      </div>
+      <p class="status-msg" id="privacy-msg" role="status"></p>
+    </section>
+
+    <section id="faq" aria-labelledby="h-faq">
+      <div class="sub-head"><h2 id="h-faq">常见问题</h2><p>一句话记住：不注册也能保存，但目前只认当前设备和当前浏览器。</p></div>
+      <div class="faq">
+        <details><summary>为什么“我的结果”是空的？</summary><p>请确认你使用的是完成测试时的同一台设备和同一个浏览器。旧结果链接不会自动加入，清除浏览器数据后也可能无法找回。</p></details>
+        <details><summary>手机和电脑能同步吗？</summary><p>目前不能。首期只支持本设备保存，跨设备功能以后开放。在此之前，重要结果建议同时保留公开结果 ID 或结果链接。</p></details>
+        <details><summary>可以不填写昵称吗？</summary><p>可以。昵称完全自愿，只用于页面称呼，不影响测试和保存。</p></details>
+        <details><summary>可以关闭研究分析吗？</summary><p>可以。匿名研究分析默认开启，但与结果保存分开控制，可以随时关闭。</p></details>
+      </div>
+    </section>
+  </div>
+</main>

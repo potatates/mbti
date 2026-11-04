@@ -1,81 +1,86 @@
-// Shared header, footer, status banner and mockup controls for every page.
-// Each page sets <body data-page="home|tests|types|theory|results|type">.
+// Shared behavior for every page: theme, status banner, results store, demo mode.
 (function () {
-  const page = document.body.dataset.page || "";
-  const cur = p => (p === page ? ' aria-current="page"' : "");
-  const logo = '<span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>荣格斯</b><small>JUNGUS</small></span>';
-
-  const banner = `
-  <div class="banner" id="banner" role="status">
-    <div class="container">
-      <p><b>服务通知</b>　专业版智能解读已陆续恢复，标准版智能解读将尽快恢复。</p>
-      <button type="button" aria-label="关闭通知" id="banner-x">×</button>
-    </div>
-  </div>`;
-
-  const header = `
-  <header class="site">
-    <div class="container">
-      <a class="logo" href="index.html" aria-label="荣格斯 首页">${logo}</a>
-      <nav class="primary" aria-label="主导航">
-        <a href="tests.html"${cur("tests")}>测试</a>
-        <a href="types.html"${cur("types") || cur("type")}>64型图鉴</a>
-        <a href="theory.html"${cur("theory")}>理论</a>
-      </nav>
-      <div class="header-actions">
-        <a class="results-link" href="results.html"${cur("results")}><span class="label">我的结果</span><span class="count">2</span></a>
-        <a class="btn btn-primary btn-sm" href="tests.html">开始测试</a>
-      </div>
-    </div>
-  </header>`;
-
-  const footer = `
-  <footer>
-    <div class="container">
-      <div class="foot-grid">
-        <div class="brand-col">
-          <a class="logo" href="index.html">${logo}</a>
-          <p style="margin-top:14px;max-width:22em">心理测评个体化时代。让人格理解成为更稳定、可复查、可持续迭代的测量过程。</p>
-        </div>
-        <div><h4>测试</h4><ul><li><a href="tests.html#standard">标准版</a></li><li><a href="tests.html#pro">专业版</a></li><li><a href="tests.html#more">更多测试</a></li></ul></div>
-        <div><h4>探索</h4><ul><li><a href="types.html">64型图鉴</a></li><li><a href="theory.html#function">功能模型</a></li><li><a href="theory.html#type">类型模型</a></li></ul></div>
-        <div><h4>我的结果</h4><ul><li><a href="results.html">查看我的结果</a></li><li><a href="results.html#faq">结果保存说明</a></li></ul></div>
-        <div><h4><a href="about.html#contact">联系我们</a></h4><ul><li>QQ群 <span class="mono">852633727</span></li><li>微信公众号 Jungus荣格斯</li><li><a href="https://www.zhihu.com/people/jungusrong-ge-si">知乎</a></li><li><a href="https://www.jungus.cn/messageboard">留言板</a></li></ul></div>
-      </div>
-      <div class="foot-bottom">
-        <span><a href="about.html">关于荣格斯</a> · <a href="https://www.jungus.cn/legal.html">版权与品牌声明</a> · 辽ICP备2026012405号-1</span>
-        <span class="theme-switch" aria-label="显示模式"><span class="on">自动</span><span>日间</span><span>夜间</span></span>
-      </div>
-    </div>
-  </footer>`;
-
-  const ctl = `
-  <div class="mock-ctl" role="group" aria-label="Mockup state">
-    <span class="lbl">Mockup</span>
-    <button type="button" data-state="new">新访客</button>
-    <button type="button" data-state="returning">回访用户</button>
-  </div>`;
-
-  document.getElementById("site-header").outerHTML = banner + header;
-  document.getElementById("site-footer").outerHTML = footer + ctl;
-
-  // Banner dismissal is remembered for the session.
-  const store = {
-    get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  const ls = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  const b = document.getElementById("banner");
-  if (store.get("bannerClosed")) b.hidden = true;
-  document.getElementById("banner-x").onclick = () => { b.hidden = true; store.set("bannerClosed", "1"); };
+  const ss = {
+    get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+  };
 
-  // Visitor state carries across pages so reviewers can walk the whole flow.
-  const btns = document.querySelectorAll(".mock-ctl button");
-  function setState(s) {
-    document.body.classList.toggle("returning", s === "returning");
-    btns.forEach(x => x.setAttribute("aria-pressed", String(x.dataset.state === s)));
-    store.set("visitor", s);
-    document.dispatchEvent(new CustomEvent("visitorchange", { detail: s }));
+  /* ---------- Theme: 自动 / 日间 / 夜间 ---------- */
+  const root = document.documentElement;
+  const themeBtns = document.querySelectorAll("[data-theme-set]");
+  function applyTheme(t) {
+    if (t === "light" || t === "dark") { root.dataset.theme = t; ls.set("jungus.theme", t); }
+    else { delete root.dataset.theme; ls.del("jungus.theme"); t = "auto"; }
+    themeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeSet === t)));
   }
-  btns.forEach(x => (x.onclick = () => setState(x.dataset.state)));
-  setState(location.hash === "#returning" ? "returning" : store.get("visitor") || "new");
+  themeBtns.forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.themeSet)));
+  applyTheme(ls.get("jungus.theme") || "auto");
+
+  /* ---------- Status banner: shown until dismissed ---------- */
+  const BANNER_ID = "2026-11-ai-reading";
+  const banner = document.getElementById("banner");
+  if (banner && ls.get("jungus.banner") !== BANNER_ID) banner.hidden = false;
+  banner?.querySelector(".banner-x").addEventListener("click", () => { banner.hidden = true; ls.set("jungus.banner", BANNER_ID); });
+
+  /* ---------- Demo mode (?demo) shows sample results without saving them ---------- */
+  const q = new URLSearchParams(location.search);
+  if (q.get("demo") === "off") ss.del("jungus.demo");
+  else if (q.has("demo")) ss.set("jungus.demo", "1");
+  const demo = ss.get("jungus.demo") === "1";
+  if (q.has("demo")) history.replaceState(null, "", location.pathname + location.hash);
+  if (demo) document.getElementById("demo-bar").hidden = false;
+
+  const SAMPLE = [
+    { id: "demo-pro", version: "pro", code: "INTPOA", completedAt: "2026-11-02T20:14:00+08:00" },
+    { id: "demo-std", version: "std", code: "INTJ", completedAt: "2026-10-12T21:40:00+08:00" }
+  ];
+
+  /* ---------- Results store: this device and this browser only ---------- */
+  const KEY = "jungus.results";
+  const store = {
+    demo,
+    all() {
+      if (demo) return SAMPLE.slice();
+      try { const v = JSON.parse(ls.get(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+    },
+    clear() { if (!demo) ls.del(KEY); },
+    latest(version) {
+      return this.all().filter(r => !version || r.version === version)
+        .sort((a, b) => b.completedAt.localeCompare(a.completedAt))[0] || null;
+    },
+    research: {
+      get() { return ls.get("jungus.research") !== "off"; },
+      set(on) { ls.set("jungus.research", on ? "on" : "off"); }
+    }
+  };
+  window.JUNGUS_STORE = store;
+
+  // Header count and page-level state.
+  const n = store.all().length;
+  document.body.classList.toggle("has-results", n > 0);
+  const count = document.querySelector(".results-link .count");
+  if (count && n > 0) { count.textContent = n; count.hidden = false; count.setAttribute("aria-label", n + " 份结果"); }
+
+  // Returning-visitor strip on the homepage.
+  const strip = document.getElementById("returning");
+  const pro = store.latest("pro");
+  const last = store.latest();
+  if (strip && last) {
+    strip.hidden = false;
+    strip.querySelector("[data-code]").textContent = last.code;
+    strip.querySelector("[data-meta]").textContent =
+      `本设备保存了 ${n} 份结果 · 最近一次：${last.version === "pro" ? "专业版" : "标准版"}`;
+    const typeLink = strip.querySelector("[data-type-link]");
+    if (pro) { typeLink.href = `types/${pro.code}.html`; typeLink.querySelector("span").textContent = pro.code; }
+    else typeLink.hidden = true;
+  }
+  // "This is your result" chip on a type page.
+  const mine = document.querySelector(".mine-chip");
+  if (mine && pro && pro.code === document.body.dataset.code) mine.hidden = false;
 })();

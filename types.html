@@ -3,125 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>64型图鉴 · 荣格斯 JUNGUS（概念稿）</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<title>64型图鉴 · 荣格斯 JUNGUS</title>
+<meta name="description" content="荣格斯 64 型人格图鉴：8 种外显气质 × 8 种互动模式，查找每一种类型的解读与代表人物。">
+<!-- Unofficial redesign: keep it out of search results so it never competes with jungus.cn. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://potatates.github.io/mbti/types.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="64型图鉴 · 荣格斯 JUNGUS">
+<meta property="og:description" content="荣格斯 64 型人格图鉴：8 种外显气质 × 8 种互动模式，查找每一种类型的解读与代表人物。">
+<meta property="og:url" content="https://potatates.github.io/mbti/types.html">
+<meta name="theme-color" content="#F5F8FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B131C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+  // Apply the saved theme before first paint so the page never flashes the wrong colors.
+  try { var t = localStorage.getItem("jungus.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body data-page="types">
-<div id="site-header"></div>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-<main>
+<header class="site-top">
+  <div class="banner" id="banner" role="status" hidden>
+    <div class="container">
+      <p><b>服务通知</b>　专业版智能解读已陆续恢复，标准版智能解读将尽快恢复。</p>
+      <button type="button" class="banner-x" aria-label="关闭服务通知">×</button>
+    </div>
+  </div>
+  <div class="site">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="荣格斯 首页">
+        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><b>荣格斯</b><small>JUNGUS</small></span>
+      </a>
+      <nav class="primary" aria-label="主导航">
+        <a href="tests.html">测试</a>
+        <a href="types.html" aria-current="page">64型图鉴</a>
+        <a href="theory.html">理论</a>
+      </nav>
+      <div class="header-actions">
+        <a class="results-link" href="results.html"><span class="label">我的结果</span><span class="count" hidden></span></a>
+        <a class="btn btn-primary btn-sm" href="tests.html">开始测试</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
   <div class="page-head">
     <div class="container">
-      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>64型图鉴</span></nav>
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">64型图鉴</span></nav>
       <h1>64 型图鉴</h1>
-      <p class="sub">前三个字母是外显气质，后三个字母是互动模式。点选任意一格查看简介，或用上方筛选缩小范围。</p>
+      <p class="sub">前三个字母是外显气质，后三个字母是互动模式。点击任意一格打开类型页，或者搜索你的类型。</p>
     </div>
   </div>
 
   <div class="container page-body">
-    <section>
-      <div class="filters">
-        <div class="filter-row" id="f-temp"><span class="flabel">外显气质</span></div>
-        <div class="filter-row" id="f-mode"><span class="flabel">互动模式</span></div>
+    <section aria-labelledby="h-find">
+      <h2 id="h-find" class="sr-only">查找类型</h2>
+      <div class="finder">
+        <label class="search" for="type-search">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+          <span class="sr-only">搜索类型</span>
+          <input id="type-search" type="search" placeholder="输入 INTPOA、逻辑学家、思想者或 POA" autocomplete="off">
+        </label>
+        <div class="filters">
+          <div class="filter-row" role="group" aria-label="按外显气质筛选"><span class="flabel" aria-hidden="true">外显气质</span><button type="button" class="fchip" data-kind="t" data-code="" aria-pressed="true">全部</button><button type="button" class="fchip" data-kind="t" data-code="ENT" aria-pressed="false"><em>ENT</em>开拓者</button><button type="button" class="fchip" data-kind="t" data-code="INT" aria-pressed="false"><em>INT</em>思想者</button><button type="button" class="fchip" data-kind="t" data-code="ENF" aria-pressed="false"><em>ENF</em>宣讲者</button><button type="button" class="fchip" data-kind="t" data-code="INF" aria-pressed="false"><em>INF</em>理想者</button><button type="button" class="fchip" data-kind="t" data-code="ISF" aria-pressed="false"><em>ISF</em>支持者</button><button type="button" class="fchip" data-kind="t" data-code="ESF" aria-pressed="false"><em>ESF</em>社交家</button><button type="button" class="fchip" data-kind="t" data-code="IST" aria-pressed="false"><em>IST</em>实操者</button><button type="button" class="fchip" data-kind="t" data-code="EST" aria-pressed="false"><em>EST</em>企业家</button></div>
+          <div class="filter-row" role="group" aria-label="按互动模式筛选"><span class="flabel" aria-hidden="true">互动模式</span><button type="button" class="fchip" data-kind="m" data-code="" aria-pressed="true">全部</button><button type="button" class="fchip" data-kind="m" data-code="JBH" aria-pressed="false"><em>JBH</em>灵活效能型</button><button type="button" class="fchip" data-kind="m" data-code="JOH" aria-pressed="false"><em>JOH</em>圆融自持型</button><button type="button" class="fchip" data-kind="m" data-code="JBA" aria-pressed="false"><em>JBA</em>周全践行型</button><button type="button" class="fchip" data-kind="m" data-code="JOA" aria-pressed="false"><em>JOA</em>计划规则型</button><button type="button" class="fchip" data-kind="m" data-code="PBH" aria-pressed="false"><em>PBH</em>变通适应型</button><button type="button" class="fchip" data-kind="m" data-code="POH" aria-pressed="false"><em>POH</em>求同寻趣型</button><button type="button" class="fchip" data-kind="m" data-code="PBA" aria-pressed="false"><em>PBA</em>情境表达型</button><button type="button" class="fchip" data-kind="m" data-code="POA" aria-pressed="false"><em>POA</em>自我风格型</button></div>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite">共 64 型</p>
       </div>
 
       <div class="catalog">
         <div>
-          <div class="grid-wrap"><div class="tgrid" id="tgrid" role="group" aria-label="64 型矩阵"></div></div>
-          <p class="hint">单击选择类型，右侧显示简介。手机上可左右滑动矩阵。</p>
+          <div class="grid-wrap" tabindex="0" aria-label="64 型矩阵，可左右滚动"><table class="tgrid"><caption class="sr-only">64 型矩阵：行是外显气质，列是互动模式</caption><thead><tr><td></td><th scope="col"><b>JBH</b>灵活效能型</th><th scope="col"><b>JOH</b>圆融自持型</th><th scope="col"><b>JBA</b>周全践行型</th><th scope="col"><b>JOA</b>计划规则型</th><th scope="col"><b>PBH</b>变通适应型</th><th scope="col"><b>POH</b>求同寻趣型</th><th scope="col"><b>PBA</b>情境表达型</th><th scope="col"><b>POA</b>自我风格型</th></tr></thead><tbody><tr><th scope="row"><b>ENT</b>开拓者</th><td><a class="tcell fam-nt" href="types/ENTJBH.html" data-code="ENTJBH" data-t="ENT" data-m="JBH" aria-label="ENTJBH 总设计师"><span class="c">ENTJBH</span></a></td><td><a class="tcell fam-nt" href="types/ENTJOH.html" data-code="ENTJOH" data-t="ENT" data-m="JOH" aria-label="ENTJOH 宏图伟业"><span class="c">ENTJOH</span></a></td><td><a class="tcell fam-nt" href="types/ENTJBA.html" data-code="ENTJBA" data-t="ENT" data-m="JBA" aria-label="ENTJBA 指点江山"><span class="c">ENTJBA</span></a></td><td><a class="tcell fam-nt" href="types/ENTJOA.html" data-code="ENTJOA" data-t="ENT" data-m="JOA" aria-label="ENTJOA 霸道总裁"><span class="c">ENTJOA</span></a></td><td><a class="tcell fam-nt" href="types/ENTPBH.html" data-code="ENTPBH" data-t="ENT" data-m="PBH" aria-label="ENTPBH 头脑风暴"><span class="c">ENTPBH</span></a></td><td><a class="tcell fam-nt" href="types/ENTPOH.html" data-code="ENTPOH" data-t="ENT" data-m="POH" aria-label="ENTPOH 领异标新"><span class="c">ENTPOH</span></a></td><td><a class="tcell fam-nt" href="types/ENTPBA.html" data-code="ENTPBA" data-t="ENT" data-m="PBA" aria-label="ENTPBA 未来史学家"><span class="c">ENTPBA</span></a></td><td><a class="tcell fam-nt" href="types/ENTPOA.html" data-code="ENTPOA" data-t="ENT" data-m="POA" aria-label="ENTPOA 辩论高手"><span class="c">ENTPOA</span></a></td></tr><tr><th scope="row"><b>INT</b>思想者</th><td><a class="tcell fam-nt" href="types/INTJBH.html" data-code="INTJBH" data-t="INT" data-m="JBH" aria-label="INTJBH 冷峻掌门"><span class="c">INTJBH</span></a></td><td><a class="tcell fam-nt" href="types/INTJOH.html" data-code="INTJOH" data-t="INT" data-m="JOH" aria-label="INTJOH 内圣外王"><span class="c">INTJOH</span></a></td><td><a class="tcell fam-nt" href="types/INTJBA.html" data-code="INTJBA" data-t="INT" data-m="JBA" aria-label="INTJBA 运筹帷幄"><span class="c">INTJBA</span></a></td><td><a class="tcell fam-nt" href="types/INTJOA.html" data-code="INTJOA" data-t="INT" data-m="JOA" aria-label="INTJOA 铁腕书记"><span class="c">INTJOA</span></a></td><td><a class="tcell fam-nt" href="types/INTPBH.html" data-code="INTPBH" data-t="INT" data-m="PBH" aria-label="INTPBH 辩证大师"><span class="c">INTPBH</span></a></td><td><a class="tcell fam-nt" href="types/INTPOH.html" data-code="INTPOH" data-t="INT" data-m="POH" aria-label="INTPOH 格物致知"><span class="c">INTPOH</span></a></td><td><a class="tcell fam-nt" href="types/INTPBA.html" data-code="INTPBA" data-t="INT" data-m="PBA" aria-label="INTPBA 奇思妙想"><span class="c">INTPBA</span></a></td><td><a class="tcell fam-nt" href="types/INTPOA.html" data-code="INTPOA" data-t="INT" data-m="POA" aria-label="INTPOA 逻辑学家"><span class="c">INTPOA</span></a></td></tr><tr><th scope="row"><b>ENF</b>宣讲者</th><td><a class="tcell fam-nf" href="types/ENFJBH.html" data-code="ENFJBH" data-t="ENF" data-m="JBH" aria-label="ENFJBH 大爱无疆"><span class="c">ENFJBH</span></a></td><td><a class="tcell fam-nf" href="types/ENFJOH.html" data-code="ENFJOH" data-t="ENF" data-m="JOH" aria-label="ENFJOH 社交名士"><span class="c">ENFJOH</span></a></td><td><a class="tcell fam-nf" href="types/ENFJBA.html" data-code="ENFJBA" data-t="ENF" data-m="JBA" aria-label="ENFJBA 为爱而战"><span class="c">ENFJBA</span></a></td><td><a class="tcell fam-nf" href="types/ENFJOA.html" data-code="ENFJOA" data-t="ENF" data-m="JOA" aria-label="ENFJOA 传道解惑"><span class="c">ENFJOA</span></a></td><td><a class="tcell fam-nf" href="types/ENFPBH.html" data-code="ENFPBH" data-t="ENF" data-m="PBH" aria-label="ENFPBH 革命勇者"><span class="c">ENFPBH</span></a></td><td><a class="tcell fam-nf" href="types/ENFPOH.html" data-code="ENFPOH" data-t="ENF" data-m="POH" aria-label="ENFPOH 随性不拘"><span class="c">ENFPOH</span></a></td><td><a class="tcell fam-nf" href="types/ENFPBA.html" data-code="ENFPBA" data-t="ENF" data-m="PBA" aria-label="ENFPBA 未来狂想者"><span class="c">ENFPBA</span></a></td><td><a class="tcell fam-nf" href="types/ENFPOA.html" data-code="ENFPOA" data-t="ENF" data-m="POA" aria-label="ENFPOA 古灵精怪"><span class="c">ENFPOA</span></a></td></tr><tr><th scope="row"><b>INF</b>理想者</th><td><a class="tcell fam-nf" href="types/INFJBH.html" data-code="INFJBH" data-t="INF" data-m="JBH" aria-label="INFJBH 优雅平和"><span class="c">INFJBH</span></a></td><td><a class="tcell fam-nf" href="types/INFJOH.html" data-code="INFJOH" data-t="INF" data-m="JOH" aria-label="INFJOH 润物无声"><span class="c">INFJOH</span></a></td><td><a class="tcell fam-nf" href="types/INFJBA.html" data-code="INFJBA" data-t="INF" data-m="JBA" aria-label="INFJBA 梦幻仙灵"><span class="c">INFJBA</span></a></td><td><a class="tcell fam-nf" href="types/INFJOA.html" data-code="INFJOA" data-t="INF" data-m="JOA" aria-label="INFJOA 心灵引路人"><span class="c">INFJOA</span></a></td><td><a class="tcell fam-nf" href="types/INFPBH.html" data-code="INFPBH" data-t="INF" data-m="PBH" aria-label="INFPBH 乌托邦理想者"><span class="c">INFPBH</span></a></td><td><a class="tcell fam-nf" href="types/INFPOH.html" data-code="INFPOH" data-t="INF" data-m="POH" aria-label="INFPOH 傲骨文人"><span class="c">INFPOH</span></a></td><td><a class="tcell fam-nf" href="types/INFPBA.html" data-code="INFPBA" data-t="INF" data-m="PBA" aria-label="INFPBA 心有洞天"><span class="c">INFPBA</span></a></td><td><a class="tcell fam-nf" href="types/INFPOA.html" data-code="INFPOA" data-t="INF" data-m="POA" aria-label="INFPOA 宁静哲思"><span class="c">INFPOA</span></a></td></tr><tr><th scope="row"><b>ISF</b>支持者</th><td><a class="tcell fam-sf" href="types/ISFJBH.html" data-code="ISFJBH" data-t="ISF" data-m="JBH" aria-label="ISFJBH 温柔体贴"><span class="c">ISFJBH</span></a></td><td><a class="tcell fam-sf" href="types/ISFJOH.html" data-code="ISFJOH" data-t="ISF" data-m="JOH" aria-label="ISFJOH 宅心仁厚"><span class="c">ISFJOH</span></a></td><td><a class="tcell fam-sf" href="types/ISFJBA.html" data-code="ISFJBA" data-t="ISF" data-m="JBA" aria-label="ISFJBA 倾情守护"><span class="c">ISFJBA</span></a></td><td><a class="tcell fam-sf" href="types/ISFJOA.html" data-code="ISFJOA" data-t="ISF" data-m="JOA" aria-label="ISFJOA 传统持家"><span class="c">ISFJOA</span></a></td><td><a class="tcell fam-sf" href="types/ISFPBH.html" data-code="ISFPBH" data-t="ISF" data-m="PBH" aria-label="ISFPBH 寄情山水"><span class="c">ISFPBH</span></a></td><td><a class="tcell fam-sf" href="types/ISFPOH.html" data-code="ISFPOH" data-t="ISF" data-m="POH" aria-label="ISFPOH 心灵手巧"><span class="c">ISFPOH</span></a></td><td><a class="tcell fam-sf" href="types/ISFPBA.html" data-code="ISFPBA" data-t="ISF" data-m="PBA" aria-label="ISFPBA 小王子/小公主"><span class="c">ISFPBA</span></a></td><td><a class="tcell fam-sf" href="types/ISFPOA.html" data-code="ISFPOA" data-t="ISF" data-m="POA" aria-label="ISFPOA 即兴歌者"><span class="c">ISFPOA</span></a></td></tr><tr><th scope="row"><b>ESF</b>社交家</th><td><a class="tcell fam-sf" href="types/ESFJBH.html" data-code="ESFJBH" data-t="ESF" data-m="JBH" aria-label="ESFJBH 守成安心"><span class="c">ESFJBH</span></a></td><td><a class="tcell fam-sf" href="types/ESFJOH.html" data-code="ESFJOH" data-t="ESF" data-m="JOH" aria-label="ESFJOH 古道热肠"><span class="c">ESFJOH</span></a></td><td><a class="tcell fam-sf" href="types/ESFJBA.html" data-code="ESFJBA" data-t="ESF" data-m="JBA" aria-label="ESFJBA 热情周到"><span class="c">ESFJBA</span></a></td><td><a class="tcell fam-sf" href="types/ESFJOA.html" data-code="ESFJOA" data-t="ESF" data-m="JOA" aria-label="ESFJOA 一家之长"><span class="c">ESFJOA</span></a></td><td><a class="tcell fam-sf" href="types/ESFPBH.html" data-code="ESFPBH" data-t="ESF" data-m="PBH" aria-label="ESFPBH 江湖侠士"><span class="c">ESFPBH</span></a></td><td><a class="tcell fam-sf" href="types/ESFPOH.html" data-code="ESFPOH" data-t="ESF" data-m="POH" aria-label="ESFPOH 绿林好汉/啦啦队长"><span class="c">ESFPOH</span></a></td><td><a class="tcell fam-sf" href="types/ESFPBA.html" data-code="ESFPBA" data-t="ESF" data-m="PBA" aria-label="ESFPBA 演艺达人"><span class="c">ESFPBA</span></a></td><td><a class="tcell fam-sf" href="types/ESFPOA.html" data-code="ESFPOA" data-t="ESF" data-m="POA" aria-label="ESFPOA 激情四射"><span class="c">ESFPOA</span></a></td></tr><tr><th scope="row"><b>IST</b>实操者</th><td><a class="tcell fam-st" href="types/ISTJBH.html" data-code="ISTJBH" data-t="IST" data-m="JBH" aria-label="ISTJBH 脚踏实地"><span class="c">ISTJBH</span></a></td><td><a class="tcell fam-st" href="types/ISTJOH.html" data-code="ISTJOH" data-t="IST" data-m="JOH" aria-label="ISTJOH 老成持重"><span class="c">ISTJOH</span></a></td><td><a class="tcell fam-st" href="types/ISTJBA.html" data-code="ISTJBA" data-t="IST" data-m="JBA" aria-label="ISTJBA 一丝不苟"><span class="c">ISTJBA</span></a></td><td><a class="tcell fam-st" href="types/ISTJOA.html" data-code="ISTJOA" data-t="IST" data-m="JOA" aria-label="ISTJOA 钢铁卫士"><span class="c">ISTJOA</span></a></td><td><a class="tcell fam-st" href="types/ISTPBH.html" data-code="ISTPBH" data-t="IST" data-m="PBH" aria-label="ISTPBH 技艺多端"><span class="c">ISTPBH</span></a></td><td><a class="tcell fam-st" href="types/ISTPOH.html" data-code="ISTPOH" data-t="IST" data-m="POH" aria-label="ISTPOH 能工巧匠"><span class="c">ISTPOH</span></a></td><td><a class="tcell fam-st" href="types/ISTPBA.html" data-code="ISTPBA" data-t="IST" data-m="PBA" aria-label="ISTPBA 大侦探"><span class="c">ISTPBA</span></a></td><td><a class="tcell fam-st" href="types/ISTPOA.html" data-code="ISTPOA" data-t="IST" data-m="POA" aria-label="ISTPOA 庖丁解牛"><span class="c">ISTPOA</span></a></td></tr><tr><th scope="row"><b>EST</b>企业家</th><td><a class="tcell fam-st" href="types/ESTJBH.html" data-code="ESTJBH" data-t="EST" data-m="JBH" aria-label="ESTJBH 殖产兴业"><span class="c">ESTJBH</span></a></td><td><a class="tcell fam-st" href="types/ESTJOH.html" data-code="ESTJOH" data-t="EST" data-m="JOH" aria-label="ESTJOH 当家作主"><span class="c">ESTJOH</span></a></td><td><a class="tcell fam-st" href="types/ESTJBA.html" data-code="ESTJBA" data-t="EST" data-m="JBA" aria-label="ESTJBA 大将之才"><span class="c">ESTJBA</span></a></td><td><a class="tcell fam-st" href="types/ESTJOA.html" data-code="ESTJOA" data-t="EST" data-m="JOA" aria-label="ESTJOA 正风肃纪"><span class="c">ESTJOA</span></a></td><td><a class="tcell fam-st" href="types/ESTPBH.html" data-code="ESTPBH" data-t="EST" data-m="PBH" aria-label="ESTPBH 推销能手"><span class="c">ESTPBH</span></a></td><td><a class="tcell fam-st" href="types/ESTPOH.html" data-code="ESTPOH" data-t="EST" data-m="POH" aria-label="ESTPOH 探险家"><span class="c">ESTPOH</span></a></td><td><a class="tcell fam-st" href="types/ESTPBA.html" data-code="ESTPBA" data-t="EST" data-m="PBA" aria-label="ESTPBA 机言敏行"><span class="c">ESTPBA</span></a></td><td><a class="tcell fam-st" href="types/ESTPOA.html" data-code="ESTPOA" data-t="EST" data-m="POA" aria-label="ESTPOA 运动健将"><span class="c">ESTPOA</span></a></td></tr></tbody></table></div>
+          <p class="hint">把鼠标移到格子上可以预览，点击打开类型页。</p>
         </div>
-        <aside class="detail" id="detail" aria-live="polite"></aside>
+        <div class="detail" id="detail" aria-live="polite"><div class="detail-in fam-nt"><p class="code">INTPOA</p><div><h3>逻辑学家</h3><p class="dsub">追求精确定义概念和形式逻辑体系的严谨理论家</p></div><div class="tags"><span class="tag">逻辑</span><span class="tag">理论</span><span class="tag">内倾</span><span class="tag">抽象</span><span class="tag">理性</span><span class="tag">感知</span></div><div class="row"><span class="k">组成</span><p>INT 思想者 × POA 自我风格型</p></div><div class="row"><span class="k">代表人物</span><p>康德，笛卡尔，亚里士多德，王贞仪，《生活大爆炸》谢尔顿</p></div><a class="btn btn-primary" href="types/INTPOA.html">查看 INTPOA 类型页</a></div></div>
       </div>
     </section>
 
-    <section id="temperaments">
+    <section id="temperaments" aria-labelledby="h-temp">
       <div class="sub-head">
-        <h2>8 种外显气质</h2>
+        <h2 id="h-temp">8 种外显气质</h2>
         <p>前三字母描述一个人的外显气质和事业发展方向。</p>
       </div>
-      <div class="card-grid" id="temp-cards"></div>
+      <div class="card-grid"><a class="info-card fam-nt" href="types.html?t=ENT"><span class="c">ENT</span><h3>开拓者 <span class="en">Trail Blazers</span></h3><p>气质激越豪迈，行事强健敢为，最富有领导和创新气息。</p></a><a class="info-card fam-nt" href="types.html?t=INT"><span class="c">INT</span><h3>思想者 <span class="en">Thinkers</span></h3><p>气质冷静深邃，头脑清醒理性，最富有学者和战略家气息。</p></a><a class="info-card fam-nf" href="types.html?t=ENF"><span class="c">ENF</span><h3>宣讲者 <span class="en">Diplomats</span></h3><p>气质开阔自如，情感澎湃激越，最富有说服力和情绪感染力。</p></a><a class="info-card fam-nf" href="types.html?t=INF"><span class="c">INF</span><h3>理想者 <span class="en">Idealists</span></h3><p>气质清淡优美，情感深邃丰富，最富有浪漫和文艺气息。</p></a><a class="info-card fam-sf" href="types.html?t=ISF"><span class="c">ISF</span><h3>支持者 <span class="en">Supporters</span></h3><p>气质温和安静，心地善良柔软，最善于经营后勤、照顾他人和审美。</p></a><a class="info-card fam-sf" href="types.html?t=ESF"><span class="c">ESF</span><h3>社交家 <span class="en">Socializers</span></h3><p>气质温暖热情，社交能力极强，最善于日常社交和情感互动。</p></a><a class="info-card fam-st" href="types.html?t=IST"><span class="c">IST</span><h3>实操者 <span class="en">Operators</span></h3><p>气质稳重老成，行事踏实靠谱，最擅长处理细节和实务。</p></a><a class="info-card fam-st" href="types.html?t=EST"><span class="c">EST</span><h3>企业家 <span class="en">Entrepreneurs</span></h3><p>气质勇毅豪迈，行事高效现实，最善于捕捉机遇和领导实践。</p></a></div>
     </section>
 
-    <section id="modes">
+    <section id="modes" aria-labelledby="h-modes">
       <div class="sub-head">
-        <h2>8 种互动模式</h2>
+        <h2 id="h-modes">8 种互动模式</h2>
         <p>后三字母描述一个人与外界互动的底层方式：J-P、O-B、H-A 三组偏好共同决定一个人如何收集信息、形成判断。</p>
       </div>
-      <div class="card-grid" id="mode-cards"></div>
+      <div class="card-grid"><a class="info-card" href="types.html?m=JBH"><span class="c">JBH</span><h3>灵活效能型 <span class="en">Pragmatic Navigators</span></h3><span class="fn">Je-H Pi-B</span><p>完全的“精神东方人”，缜密高效，总能具体问题具体分析，不怕复杂环境，擅长实事和实际关系。</p></a><a class="info-card" href="types.html?m=JOH"><span class="c">JOH</span><h3>圆融自持型 <span class="en">Poised Anchors</span></h3><span class="fn">Je-H Pi-O</span><p>内心拥有独立的自持节律或内核，对外圆融高效，内外兼修、成熟冷静，适应复杂环境。</p></a><a class="info-card" href="types.html?m=JBA"><span class="c">JBA</span><h3>周全践行型 <span class="en">Conscientious Stewards</span></h3><span class="fn">Je-A Pi-B</span><p>对事物的全景敏感，执行力强，鞠躬尽瘁地做事或照顾他人，可靠的执行者。</p></a><a class="info-card" href="types.html?m=JOA"><span class="c">JOA</span><h3>计划规则型 <span class="en">Structured Planners</span></h3><span class="fn">Je-A Pi-O</span><p>拥有最强的计划性、系统性，做事做人尽职尽责，值得信赖，一旦认准就能坚持下去。</p></a><a class="info-card" href="types.html?m=PBH"><span class="c">PBH</span><h3>变通适应型 <span class="en">Agile Adapters</span></h3><span class="fn">Pe-B Ji-H</span><p>最擅长随机应变，具备优秀的幽默感和感染力，在复杂环境中也能周转自如。</p></a><a class="info-card" href="types.html?m=POH"><span class="c">POH</span><h3>求同寻趣型 <span class="en">Amiable Seekers</span></h3><span class="fn">Pe-O Ji-H</span><p>随和有趣，无论外向内向都在喜欢的领域有融入感和表达欲，优质的玩伴和合作者。</p></a><a class="info-card" href="types.html?m=PBA"><span class="c">PBA</span><h3>情境表达型 <span class="en">Contextual Expressives</span></h3><span class="fn">Pe-B Ji-A</span><p>在情景中论理或自我表达，往往在艺术、技术或学术上有天赋，创新能力最强。</p></a><a class="info-card" href="types.html?m=POA"><span class="c">POA</span><h3>自我风格型 <span class="en">Free Stylists</span></h3><span class="fn">Pe-O Ji-A</span><p>完全的“精神西方人”，本性纯粹，高度追求自我意志和兴趣，最适合简单和新奇环境。</p></a></div>
     </section>
   </div>
 </main>
 
-<div id="site-footer"></div>
-<script src="assets/types-data.js"></script>
-<script src="assets/data.js"></script>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="brand-col">
+        <a class="logo" href="index.html" aria-label="荣格斯 首页"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>荣格斯</b><small>JUNGUS</small></span></a>
+        <p>心理测评个体化时代。让人格理解成为更稳定、可复查、可持续迭代的测量过程。</p>
+      </div>
+      <nav aria-labelledby="f-tests"><h2 id="f-tests">测试</h2><ul><li><a href="tests.html#standard">标准版</a></li><li><a href="tests.html#pro">专业版</a></li><li><a href="tests.html#compare">版本比较</a></li></ul></nav>
+      <nav aria-labelledby="f-explore"><h2 id="f-explore">探索</h2><ul><li><a href="types.html">64型图鉴</a></li><li><a href="theory.html#function">功能模型</a></li><li><a href="theory.html#type">类型模型</a></li></ul></nav>
+      <nav aria-labelledby="f-results"><h2 id="f-results">我的结果</h2><ul><li><a href="results.html">查看我的结果</a></li><li><a href="results.html#faq">结果保存说明</a></li><li><a href="results.html#privacy">保存与隐私</a></li></ul></nav>
+      <nav aria-labelledby="f-about"><h2 id="f-about">关于</h2><ul><li><a href="about.html">关于荣格斯</a></li><li><a href="about.html#contact">联系我们</a></li><li><a href="https://www.jungus.cn/messageboard">留言板</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom">
+      <p class="disclaimer">本站是 <a href="https://www.jungus.cn/">jungus.cn</a> 的非官方重设计作品，用于设计练习。测试、理论与类型内容版权归荣格斯所有，详见<a href="https://www.jungus.cn/legal.html">版权与品牌声明</a>。</p>
+      <div class="theme-switch" role="group" aria-label="显示模式">
+        <button type="button" data-theme-set="auto">自动</button>
+        <button type="button" data-theme-set="light">日间</button>
+        <button type="button" data-theme-set="dark">夜间</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-bar" id="demo-bar" hidden>
+  <span>示例模式：正在用示例结果展示“我的结果”</span>
+  <a href="?demo=off">退出示例</a>
+</div>
+
 <script src="assets/site.js"></script>
-<script>
-const { temperaments: T, modes: M } = JUNGUS;
-let selected = (location.hash.slice(1) || "INTPOA").toUpperCase();
-let fT = null, fM = null;
-
-function chip(code, name, kind) {
-  return `<button type="button" class="fchip" data-kind="${kind}" data-code="${code}" aria-pressed="false"><em>${code}</em>${name}</button>`;
-}
-document.getElementById("f-temp").insertAdjacentHTML("beforeend", `<button type="button" class="fchip" data-kind="t" data-code="" aria-pressed="true">全部</button>` + T.map(t => chip(t.code, t.name, "t")).join(""));
-document.getElementById("f-mode").insertAdjacentHTML("beforeend", `<button type="button" class="fchip" data-kind="m" data-code="" aria-pressed="true">全部</button>` + M.map(m => chip(m.code, m.name, "m")).join(""));
-
-const grid = document.getElementById("tgrid");
-let g = "<span></span>" + M.map(m => `<div class="gh"><b>${m.code}</b>${m.name}</div>`).join("");
-T.forEach(t => {
-  g += `<div class="gr"><b>${t.code}</b>${t.name}</div>`;
-  M.forEach(m => {
-    const code = t.code + m.code;
-    g += `<button type="button" class="tcell fam-${t.fam}" data-code="${code}" data-t="${t.code}" data-m="${m.code}" aria-pressed="false" aria-label="${code} ${JUNGUS.title(code)}" title="${JUNGUS.title(code)}"><span class="c">${code}</span></button>`;
-  });
-});
-grid.innerHTML = g;
-
-function render() {
-  grid.querySelectorAll(".tcell").forEach(c => {
-    c.setAttribute("aria-pressed", String(c.dataset.code === selected));
-    c.classList.toggle("dim", (fT && c.dataset.t !== fT) || (fM && c.dataset.m !== fM));
-  });
-  document.querySelectorAll(".fchip").forEach(b => {
-    const v = b.dataset.kind === "t" ? fT : fM;
-    b.setAttribute("aria-pressed", String((v || "") === b.dataset.code));
-  });
-  const t = T.find(x => x.code === selected.slice(0, 3)), m = M.find(x => x.code === selected.slice(3));
-  const d = JUNGUS.type(selected);
-  document.getElementById("detail").className = `detail fam-${t.fam}`;
-  document.getElementById("detail").innerHTML = `
-    <div><div class="code">${selected}</div></div>
-    <div><h3>${d.title}</h3><p style="color:var(--ink-2);font-size:14px;margin-top:4px">${d.subtitle}</p></div>
-    <div class="tags">${d.tags.map(x => `<span class="tag">${x}</span>`).join("")}</div>
-    <div class="row"><span class="k">组成</span><p>${t.code} ${t.name} × ${m.code} ${m.name}</p></div>
-    <div class="row"><span class="k">代表人物</span><p>${d.people}</p></div>
-    <div class="actions">
-      <a class="btn btn-primary" href="type.html#${selected}">查看完整类型页</a>
-      <a class="text-link only-new" href="tests.html">还不知道自己的类型？开始测试 →</a>
-    </div>`;
-}
-grid.addEventListener("click", e => {
-  const c = e.target.closest(".tcell"); if (!c) return;
-  selected = c.dataset.code; history.replaceState(null, "", "#" + selected); render();
-});
-document.querySelector(".filters").addEventListener("click", e => {
-  const b = e.target.closest(".fchip"); if (!b) return;
-  if (b.dataset.kind === "t") fT = b.dataset.code || null; else fM = b.dataset.code || null;
-  const first = grid.querySelector(`.tcell${fT ? `[data-t="${fT}"]` : ""}${fM ? `[data-m="${fM}"]` : ""}`);
-  const matches = (!fT || selected.startsWith(fT)) && (!fM || selected.endsWith(fM));
-  if (first && !matches) selected = first.dataset.code;
-  render();
-});
-
-document.getElementById("temp-cards").innerHTML = T.map(t => `
-  <div class="info-card fam-${t.fam}"><span class="c">${t.code}</span><b>${t.name} <span style="color:var(--ink-2);font-weight:500;font-family:var(--f-latin)">${t.en}</span></b><p>${t.short}</p></div>`).join("");
-document.getElementById("mode-cards").innerHTML = M.map(m => `
-  <div class="info-card"><span class="c">${m.code}</span><b>${m.name}</b><span class="fn">${m.funcs}</span><p>${m.short}</p></div>`).join("");
-render();
-</script>
+<script src="assets/data.js"></script>
+<script src="assets/catalog.js"></script>
 </body>
 </html>

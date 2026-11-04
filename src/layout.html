@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<!-- Unofficial redesign: keep it out of search results so it never competes with jungus.cn. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta name="theme-color" content="#F5F8FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B131C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}assets/style.css">
+<script>
+  // Apply the saved theme before first paint so the page never flashes the wrong colors.
+  try { var t = localStorage.getItem("jungus.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body data-page="{{page}}"{{body_attrs}}>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-top">
+  <div class="banner" id="banner" role="status" hidden>
+    <div class="container">
+      <p><b>服务通知</b>　专业版智能解读已陆续恢复，标准版智能解读将尽快恢复。</p>
+      <button type="button" class="banner-x" aria-label="关闭服务通知">×</button>
+    </div>
+  </div>
+  <div class="site">
+    <div class="container">
+      <a class="logo" href="{{root}}index.html" aria-label="荣格斯 首页">
+        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><b>荣格斯</b><small>JUNGUS</small></span>
+      </a>
+      <nav class="primary" aria-label="主导航">
+        <a href="{{root}}tests.html"{{cur:tests}}>测试</a>
+        <a href="{{root}}types.html"{{cur:types}}>64型图鉴</a>
+        <a href="{{root}}theory.html"{{cur:theory}}>理论</a>
+      </nav>
+      <div class="header-actions">
+        <a class="results-link" href="{{root}}results.html"{{cur:results}}><span class="label">我的结果</span><span class="count" hidden></span></a>
+        <a class="btn btn-primary btn-sm" href="{{root}}tests.html">开始测试</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+{{body}}
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="brand-col">
+        <a class="logo" href="{{root}}index.html" aria-label="荣格斯 首页"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>荣格斯</b><small>JUNGUS</small></span></a>
+        <p>心理测评个体化时代。让人格理解成为更稳定、可复查、可持续迭代的测量过程。</p>
+      </div>
+      <nav aria-labelledby="f-tests"><h2 id="f-tests">测试</h2><ul><li><a href="{{root}}tests.html#standard">标准版</a></li><li><a href="{{root}}tests.html#pro">专业版</a></li><li><a href="{{root}}tests.html#compare">版本比较</a></li></ul></nav>
+      <nav aria-labelledby="f-explore"><h2 id="f-explore">探索</h2><ul><li><a href="{{root}}types.html">64型图鉴</a></li><li><a href="{{root}}theory.html#function">功能模型</a></li><li><a href="{{root}}theory.html#type">类型模型</a></li></ul></nav>
+      <nav aria-labelledby="f-results"><h2 id="f-results">我的结果</h2><ul><li><a href="{{root}}results.html">查看我的结果</a></li><li><a href="{{root}}results.html#faq">结果保存说明</a></li><li><a href="{{root}}results.html#privacy">保存与隐私</a></li></ul></nav>
+      <nav aria-labelledby="f-about"><h2 id="f-about">关于</h2><ul><li><a href="{{root}}about.html">关于荣格斯</a></li><li><a href="{{root}}about.html#contact">联系我们</a></li><li><a href="https://www.jungus.cn/messageboard">留言板</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom">
+      <p class="disclaimer">本站是 <a href="https://www.jungus.cn/">jungus.cn</a> 的非官方重设计作品，用于设计练习。测试、理论与类型内容版权归荣格斯所有，详见<a href="https://www.jungus.cn/legal.html">版权与品牌声明</a>。</p>
+      <div class="theme-switch" role="group" aria-label="显示模式">
+        <button type="button" data-theme-set="auto">自动</button>
+        <button type="button" data-theme-set="light">日间</button>
+        <button type="button" data-theme-set="dark">夜间</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-bar" id="demo-bar" hidden>
+  <span>示例模式：正在用示例结果展示“我的结果”</span>
+  <a href="?demo=off">退出示例</a>
+</div>
+
+<script src="{{root}}assets/site.js"></script>{{scripts}}
+</body>
+</html>

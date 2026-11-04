@@ -3,19 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我的结果 · 荣格斯 JUNGUS（概念稿）</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<title>我的结果 · 荣格斯 JUNGUS</title>
+<meta name="description" content="查看在本设备完成的荣格斯测试结果，比较标准版与专业版，管理保存与隐私设置。">
+<!-- Unofficial redesign: keep it out of search results so it never competes with jungus.cn. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://potatates.github.io/mbti/results.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="我的结果 · 荣格斯 JUNGUS">
+<meta property="og:description" content="查看在本设备完成的荣格斯测试结果，比较标准版与专业版，管理保存与隐私设置。">
+<meta property="og:url" content="https://potatates.github.io/mbti/results.html">
+<meta name="theme-color" content="#F5F8FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B131C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+  // Apply the saved theme before first paint so the page never flashes the wrong colors.
+  try { var t = localStorage.getItem("jungus.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body data-page="results">
-<div id="site-header"></div>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-<main>
+<header class="site-top">
+  <div class="banner" id="banner" role="status" hidden>
+    <div class="container">
+      <p><b>服务通知</b>　专业版智能解读已陆续恢复，标准版智能解读将尽快恢复。</p>
+      <button type="button" class="banner-x" aria-label="关闭服务通知">×</button>
+    </div>
+  </div>
+  <div class="site">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="荣格斯 首页">
+        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><b>荣格斯</b><small>JUNGUS</small></span>
+      </a>
+      <nav class="primary" aria-label="主导航">
+        <a href="tests.html">测试</a>
+        <a href="types.html">64型图鉴</a>
+        <a href="theory.html">理论</a>
+      </nav>
+      <div class="header-actions">
+        <a class="results-link" href="results.html" aria-current="page"><span class="label">我的结果</span><span class="count" hidden></span></a>
+        <a class="btn btn-primary btn-sm" href="tests.html">开始测试</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
   <div class="page-head">
     <div class="container">
-      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>我的结果</span></nav>
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">我的结果</span></nav>
       <h1>我的结果</h1>
       <p class="sub">在这台设备上完成的标准版和专业版测试，都会自动出现在这里。不需要注册。</p>
     </div>
@@ -23,84 +61,69 @@
 
   <div class="container page-body">
 
-    <!-- NEW VISITOR: one designed empty state with one clear next step -->
-    <div class="only-new">
-      <div class="empty">
-        <div class="ill" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <h2>这台设备还没有结果</h2>
-        <p>完成标准版或专业版测试并保存成功后，结果会自动出现在这里。打开别人分享的结果链接不会被算作你的结果。</p>
-        <div class="row">
-          <a class="btn btn-primary" href="tests.html">开始测试</a>
-          <a class="btn btn-ghost" href="#faq">结果是怎么保存的？</a>
-        </div>
+    <!-- Empty state: shown until this device has a saved result -->
+    <section class="empty" id="empty" aria-labelledby="h-empty">
+      <div class="ill" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h2 id="h-empty">这台设备还没有结果</h2>
+      <p>完成标准版或专业版测试并保存成功后，结果会自动出现在这里。打开别人分享的结果链接不会被算作你的结果。</p>
+      <div class="row">
+        <a class="btn btn-primary" href="tests.html">开始测试</a>
+        <a class="btn btn-ghost" href="results.html?demo">查看示例结果</a>
       </div>
-    </div>
+    </section>
 
-    <!-- RETURNING VISITOR (example data) -->
-    <div class="only-ret">
-      <div style="display:flex;flex-direction:column;gap:20px">
-        <div class="stats">
-          <div class="stat"><span class="v">2</span><span class="l">全部结果</span></div>
-          <div class="stat"><span class="v">1</span><span class="l">标准版</span></div>
-          <div class="stat"><span class="v">1</span><span class="l">专业版</span></div>
-        </div>
+    <!-- Filled state: rendered by results.js -->
+    <div id="filled" hidden>
+      <div class="stack-20">
+        <div class="stats" id="stats"></div>
         <div class="device-note" role="note">
           <span aria-hidden="true">ⓘ</span>
-          <div><b>结果只保存在这台设备的这个浏览器</b>换设备、使用无痕模式或清除浏览器数据后可能无法找回。重要结果请同时保留结果链接。</div>
+          <p><b>结果只保存在这台设备的这个浏览器</b>换设备、使用无痕模式或清除浏览器数据后可能无法找回。重要结果请同时保留结果链接。</p>
         </div>
       </div>
+
+      <section aria-labelledby="h-list">
+        <div class="sub-head"><h2 id="h-list">结果记录</h2></div>
+        <div class="seg" role="group" aria-label="按版本筛选">
+          <button type="button" data-f="all" aria-pressed="true">全部</button>
+          <button type="button" data-f="pro" aria-pressed="false">专业版</button>
+          <button type="button" data-f="std" aria-pressed="false">标准版</button>
+        </div>
+        <ul class="result-list" id="list"></ul>
+      </section>
+
+      <section aria-labelledby="h-compare" id="compare-sec">
+        <div class="sub-head"><h2 id="h-compare">标准版与专业版比较</h2><p>专业版 64 型取前四个字母，与最近一次标准版比较。</p></div>
+        <div id="compare"></div>
+      </section>
+
+      <section aria-labelledby="h-time">
+        <div class="sub-head"><h2 id="h-time">时间线</h2><p>按完成时间排列。类型变化不代表人格发生了确定改变。</p></div>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
     </div>
 
-    <section class="only-ret">
-      <div class="sub-head"><h2>结果记录</h2><p class="hint" style="margin:0">示例数据，用于展示回访用户状态。</p></div>
-      <div class="seg" role="group" aria-label="筛选">
-        <button type="button" data-f="all" aria-pressed="true">全部</button>
-        <button type="button" data-f="pro" aria-pressed="false">专业版</button>
-        <button type="button" data-f="std" aria-pressed="false">标准版</button>
-      </div>
-      <div class="result-list">
-        <div class="result-row" data-v="pro">
-          <span class="badge-type">INTPOA</span>
-          <div><b>专业版 · 自我风格型思想者</b><div class="meta">2026年11月2日 完成</div></div>
-          <div class="acts"><a class="text-link" href="type.html#INTPOA">类型页</a></div>
-        </div>
-        <div class="result-row" data-v="std">
-          <span class="badge-type">INTJ</span>
-          <div><b>标准版 · 八维功能倾向</b><div class="meta">2026年10月12日 完成</div></div>
-          <div class="acts"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="only-ret">
-      <div class="sub-head"><h2>标准版与专业版比较</h2><p>专业版 64 型取前四个字母，与最近一次标准版比较。</p></div>
-      <div class="compare-box">
-        <div class="side"><span class="l">标准版 · 10月12日</span><span class="v">INT<mark>J</mark></span></div>
-        <div class="eq">3 / 4<br>字母相同</div>
-        <div class="side"><span class="l">专业版 · 11月2日</span><span class="v">INT<mark>P</mark><span style="color:var(--ink-2)">OA</span></span></div>
-      </div>
-      <p>两次结果不同，不等于某一次测错了，也不能直接证明人格发生了确定变化。</p>
-    </section>
-
-    <section class="only-ret">
-      <div class="sub-head"><h2>时间线</h2><p>按完成时间排列。</p></div>
-      <ol class="timeline">
-        <li><time>2026-11-02</time><div><b>专业版 · INTPOA</b></div></li>
-        <li><time>2026-10-12</time><div><b>标准版 · INTJ</b></div></li>
-      </ol>
-    </section>
-
-    <section class="only-ret" id="privacy">
-      <div class="sub-head"><h2>保存与隐私</h2><p>结果保存和匿名研究分析是两件分开的事。</p></div>
+    <section id="privacy" aria-labelledby="h-privacy">
+      <div class="sub-head"><h2 id="h-privacy">保存与隐私</h2><p>结果保存和匿名研究分析是两件分开的事。</p></div>
       <div class="privacy">
-        <div class="setting"><div><b>匿名研究分析</b><span>用于总体信效度、test-retest 和版本比较。关闭不会影响“我的结果”。</span></div><button type="button" class="toggle" role="switch" aria-checked="true" aria-label="匿名研究分析" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') !== 'true')"></button></div>
-        <div class="setting"><div><b>导出留存摘要</b><span>不包含逐题答案、Cookie 或会话令牌。</span></div><button type="button" class="btn btn-ghost btn-sm">导出</button></div>
-        <div class="setting"><div><b>清除本设备结果列表</b><span>只解除本设备与结果的关联，不会删除原公开结果。清除后不能保证恢复。</span></div><button type="button" class="btn btn-ghost btn-sm">清除</button></div>
+        <div class="setting">
+          <div><b id="l-research">匿名研究分析</b><span>用于总体信效度、test-retest 和版本比较。关闭不会影响“我的结果”。</span></div>
+          <button type="button" class="toggle" id="research" role="switch" aria-checked="true" aria-labelledby="l-research"></button>
+        </div>
+        <div class="setting">
+          <div><b>导出留存摘要</b><span>下载一份 JSON 文件。不包含逐题答案、Cookie 或会话令牌。</span></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="export">导出</button>
+        </div>
+        <div class="setting" id="clear-box">
+          <div><b>清除本设备结果列表</b><span>只解除本设备与结果的关联，不会删除原公开结果。清除后不能保证恢复。</span></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="clear">清除</button>
+        </div>
       </div>
+      <p class="status-msg" id="privacy-msg" role="status"></p>
     </section>
 
-    <section id="faq">
-      <div class="sub-head"><h2>常见问题</h2><p>一句话记住：不注册也能保存，但目前只认当前设备和当前浏览器。</p></div>
+    <section id="faq" aria-labelledby="h-faq">
+      <div class="sub-head"><h2 id="h-faq">常见问题</h2><p>一句话记住：不注册也能保存，但目前只认当前设备和当前浏览器。</p></div>
       <div class="faq">
         <details><summary>为什么“我的结果”是空的？</summary><p>请确认你使用的是完成测试时的同一台设备和同一个浏览器。旧结果链接不会自动加入，清除浏览器数据后也可能无法找回。</p></details>
         <details><summary>手机和电脑能同步吗？</summary><p>目前不能。首期只支持本设备保存，跨设备功能以后开放。在此之前，重要结果建议同时保留公开结果 ID 或结果链接。</p></details>
@@ -111,14 +134,37 @@
   </div>
 </main>
 
-<div id="site-footer"></div>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="brand-col">
+        <a class="logo" href="index.html" aria-label="荣格斯 首页"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>荣格斯</b><small>JUNGUS</small></span></a>
+        <p>心理测评个体化时代。让人格理解成为更稳定、可复查、可持续迭代的测量过程。</p>
+      </div>
+      <nav aria-labelledby="f-tests"><h2 id="f-tests">测试</h2><ul><li><a href="tests.html#standard">标准版</a></li><li><a href="tests.html#pro">专业版</a></li><li><a href="tests.html#compare">版本比较</a></li></ul></nav>
+      <nav aria-labelledby="f-explore"><h2 id="f-explore">探索</h2><ul><li><a href="types.html">64型图鉴</a></li><li><a href="theory.html#function">功能模型</a></li><li><a href="theory.html#type">类型模型</a></li></ul></nav>
+      <nav aria-labelledby="f-results"><h2 id="f-results">我的结果</h2><ul><li><a href="results.html">查看我的结果</a></li><li><a href="results.html#faq">结果保存说明</a></li><li><a href="results.html#privacy">保存与隐私</a></li></ul></nav>
+      <nav aria-labelledby="f-about"><h2 id="f-about">关于</h2><ul><li><a href="about.html">关于荣格斯</a></li><li><a href="about.html#contact">联系我们</a></li><li><a href="https://www.jungus.cn/messageboard">留言板</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom">
+      <p class="disclaimer">本站是 <a href="https://www.jungus.cn/">jungus.cn</a> 的非官方重设计作品，用于设计练习。测试、理论与类型内容版权归荣格斯所有，详见<a href="https://www.jungus.cn/legal.html">版权与品牌声明</a>。</p>
+      <div class="theme-switch" role="group" aria-label="显示模式">
+        <button type="button" data-theme-set="auto">自动</button>
+        <button type="button" data-theme-set="light">日间</button>
+        <button type="button" data-theme-set="dark">夜间</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-bar" id="demo-bar" hidden>
+  <span>示例模式：正在用示例结果展示“我的结果”</span>
+  <a href="?demo=off">退出示例</a>
+</div>
+
 <script src="assets/site.js"></script>
-<script>
-document.querySelector(".seg").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  document.querySelectorAll(".result-row").forEach(r => { r.hidden = b.dataset.f !== "all" && r.dataset.v !== b.dataset.f; });
-});
-</script>
+<script src="assets/data.js"></script>
+<script src="assets/results.js"></script>
 </body>
 </html>

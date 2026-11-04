@@ -1,0 +1,52 @@
+<!--{"title": "64型图鉴", "page": "types", "description": "荣格斯 64 型人格图鉴：8 种外显气质 × 8 种互动模式，查找每一种类型的解读与代表人物。", "scripts": ["data.js", "catalog.js"]}-->
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">64型图鉴</span></nav>
+      <h1>64 型图鉴</h1>
+      <p class="sub">前三个字母是外显气质，后三个字母是互动模式。点击任意一格打开类型页，或者搜索你的类型。</p>
+    </div>
+  </div>
+
+  <div class="container page-body">
+    <section aria-labelledby="h-find">
+      <h2 id="h-find" class="sr-only">查找类型</h2>
+      <div class="finder">
+        <label class="search" for="type-search">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+          <span class="sr-only">搜索类型</span>
+          <input id="type-search" type="search" placeholder="输入 INTPOA、逻辑学家、思想者或 POA" autocomplete="off">
+        </label>
+        <div class="filters">
+          <div class="filter-row" role="group" aria-label="按外显气质筛选"><span class="flabel" aria-hidden="true">外显气质</span>{{temp_chips}}</div>
+          <div class="filter-row" role="group" aria-label="按互动模式筛选"><span class="flabel" aria-hidden="true">互动模式</span>{{mode_chips}}</div>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite">共 64 型</p>
+      </div>
+
+      <div class="catalog">
+        <div>
+          <div class="grid-wrap" tabindex="0" aria-label="64 型矩阵，可左右滚动">{{catalog_grid}}</div>
+          <p class="hint">把鼠标移到格子上可以预览，点击打开类型页。</p>
+        </div>
+        <div class="detail" id="detail" aria-live="polite">{{detail_default}}</div>
+      </div>
+    </section>
+
+    <section id="temperaments" aria-labelledby="h-temp">
+      <div class="sub-head">
+        <h2 id="h-temp">8 种外显气质</h2>
+        <p>前三字母描述一个人的外显气质和事业发展方向。</p>
+      </div>
+      <div class="card-grid">{{temp_cards}}</div>
+    </section>
+
+    <section id="modes" aria-labelledby="h-modes">
+      <div class="sub-head">
+        <h2 id="h-modes">8 种互动模式</h2>
+        <p>后三字母描述一个人与外界互动的底层方式：J-P、O-B、H-A 三组偏好共同决定一个人如何收集信息、形成判断。</p>
+      </div>
+      <div class="card-grid">{{mode_cards}}</div>
+    </section>
+  </div>
+</main>

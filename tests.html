@@ -3,16 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>选择测试 · 荣格斯 JUNGUS（概念稿）</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<title>选择测试 · 荣格斯 JUNGUS</title>
+<meta name="description" content="比较荣格斯标准版与专业版认知功能测试：测什么、多少题、多长时间、会得到什么结果。">
+<!-- Unofficial redesign: keep it out of search results so it never competes with jungus.cn. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://potatates.github.io/mbti/tests.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="选择测试 · 荣格斯 JUNGUS">
+<meta property="og:description" content="比较荣格斯标准版与专业版认知功能测试：测什么、多少题、多长时间、会得到什么结果。">
+<meta property="og:url" content="https://potatates.github.io/mbti/tests.html">
+<meta name="theme-color" content="#F5F8FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B131C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+  // Apply the saved theme before first paint so the page never flashes the wrong colors.
+  try { var t = localStorage.getItem("jungus.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body data-page="tests">
-<div id="site-header"></div>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-<main>
+<header class="site-top">
+  <div class="banner" id="banner" role="status" hidden>
+    <div class="container">
+      <p><b>服务通知</b>　专业版智能解读已陆续恢复，标准版智能解读将尽快恢复。</p>
+      <button type="button" class="banner-x" aria-label="关闭服务通知">×</button>
+    </div>
+  </div>
+  <div class="site">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="荣格斯 首页">
+        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><b>荣格斯</b><small>JUNGUS</small></span>
+      </a>
+      <nav class="primary" aria-label="主导航">
+        <a href="tests.html" aria-current="page">测试</a>
+        <a href="types.html">64型图鉴</a>
+        <a href="theory.html">理论</a>
+      </nav>
+      <div class="header-actions">
+        <a class="results-link" href="results.html"><span class="label">我的结果</span><span class="count" hidden></span></a>
+        <a class="btn btn-primary btn-sm" href="tests.html">开始测试</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
   <div class="page-head">
     <div class="container">
       <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>测试</span></nav>
@@ -27,7 +65,7 @@
       <article class="test-card recommended" id="standard">
         <span class="ribbon">推荐第一次测试</span>
         <div class="kicker">Standard · 2.0 版</div>
-        <h3>标准版认知功能测试</h3>
+        <h2 class="card-title">标准版认知功能测试</h2>
         <p class="desc">快速了解你的荣格八维认知功能倾向，生成基础结果与分享页面。</p>
         <dl class="facts">
           <div><dt>你会得到</dt><dd>八维功能倾向</dd></div>
@@ -42,7 +80,7 @@
 
       <article class="test-card" id="pro">
         <div class="kicker">Professional · 第二代</div>
-        <h3>专业版认知功能测试</h3>
+        <h2 class="card-title">专业版认知功能测试</h2>
         <p class="desc">融合荣格心理学和文化心理学，测量你的 16 认知功能和 64 型人格，提供更细致的人格与认知风格分析。</p>
         <dl class="facts">
           <div><dt>你会得到</dt><dd>16功能 + 64型</dd></div>
@@ -64,14 +102,14 @@
       </div>
       <div class="table-wrap">
         <table class="compare">
-          <thead><tr><th></th><th>标准版<span class="rec">推荐新手</span></th><th>专业版</th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr-only">项目</span></th><th scope="col">标准版<span class="rec">推荐新手</span></th><th scope="col">专业版</th></tr></thead>
           <tbody>
-            <tr><th>测量什么</th><td>荣格八维认知功能倾向</td><td>16 认知功能与 64 型人格</td></tr>
-            <tr><th>理论基础</th><td>荣格认知功能理论</td><td>荣格认知功能理论 + 尼斯贝特文化思维理论</td></tr>
-            <tr><th>量表</th><td>荣格斯 2026 版本量表（2.0 版）</td><td>荣格斯 2026-v0.83 量表</td></tr>
-            <tr><th>题目</th><td>26 道陈述题 + 6 道结构选择题</td><td>44+ 题：结构选择题、陈述题、辨析题</td></tr>
-            <tr><th>用时</th><td>未标注</td><td>约 8–15 分钟</td></tr>
-            <tr><th>结果</th><td>基础结果与分享页面</td><td>64 型人格画像与认知风格分析</td></tr>
+            <tr><th scope="row">测量什么</th><td>荣格八维认知功能倾向</td><td>16 认知功能与 64 型人格</td></tr>
+            <tr><th scope="row">理论基础</th><td>荣格认知功能理论</td><td>荣格认知功能理论 + 尼斯贝特文化思维理论</td></tr>
+            <tr><th scope="row">量表</th><td>荣格斯 2026 版本量表（2.0 版）</td><td>荣格斯 2026-v0.83 量表</td></tr>
+            <tr><th scope="row">题目</th><td>26 道陈述题 + 6 道结构选择题</td><td>44+ 题：结构选择题、陈述题、辨析题</td></tr>
+            <tr><th scope="row">用时</th><td>未标注</td><td>约 8–15 分钟</td></tr>
+            <tr><th scope="row">结果</th><td>基础结果与分享页面</td><td>64 型人格画像与认知风格分析</td></tr>
           </tbody>
         </table>
       </div>
@@ -105,7 +143,35 @@
   </div>
 </main>
 
-<div id="site-footer"></div>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="brand-col">
+        <a class="logo" href="index.html" aria-label="荣格斯 首页"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>荣格斯</b><small>JUNGUS</small></span></a>
+        <p>心理测评个体化时代。让人格理解成为更稳定、可复查、可持续迭代的测量过程。</p>
+      </div>
+      <nav aria-labelledby="f-tests"><h2 id="f-tests">测试</h2><ul><li><a href="tests.html#standard">标准版</a></li><li><a href="tests.html#pro">专业版</a></li><li><a href="tests.html#compare">版本比较</a></li></ul></nav>
+      <nav aria-labelledby="f-explore"><h2 id="f-explore">探索</h2><ul><li><a href="types.html">64型图鉴</a></li><li><a href="theory.html#function">功能模型</a></li><li><a href="theory.html#type">类型模型</a></li></ul></nav>
+      <nav aria-labelledby="f-results"><h2 id="f-results">我的结果</h2><ul><li><a href="results.html">查看我的结果</a></li><li><a href="results.html#faq">结果保存说明</a></li><li><a href="results.html#privacy">保存与隐私</a></li></ul></nav>
+      <nav aria-labelledby="f-about"><h2 id="f-about">关于</h2><ul><li><a href="about.html">关于荣格斯</a></li><li><a href="about.html#contact">联系我们</a></li><li><a href="https://www.jungus.cn/messageboard">留言板</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom">
+      <p class="disclaimer">本站是 <a href="https://www.jungus.cn/">jungus.cn</a> 的非官方重设计作品，用于设计练习。测试、理论与类型内容版权归荣格斯所有，详见<a href="https://www.jungus.cn/legal.html">版权与品牌声明</a>。</p>
+      <div class="theme-switch" role="group" aria-label="显示模式">
+        <button type="button" data-theme-set="auto">自动</button>
+        <button type="button" data-theme-set="light">日间</button>
+        <button type="button" data-theme-set="dark">夜间</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-bar" id="demo-bar" hidden>
+  <span>示例模式：正在用示例结果展示“我的结果”</span>
+  <a href="?demo=off">退出示例</a>
+</div>
+
 <script src="assets/site.js"></script>
 </body>
 </html>
